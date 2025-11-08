@@ -1,6 +1,12 @@
-لاصلاح الاخطاء حق الواجهة اتبع التالي 
+رفع ملفات جديده
+git init
+git remote add origin https://github.com/ali30680888/kali-linux-2.git
+git add .
+git commit -m "اكتب اي شي تريده"
+git branch -M main
+git push -u origin main
 
-*******ملف yersinia.c***********
-*********ابحث عن posix_signal( int signo, void (*handler)() )**********
-***********غيره الى posix_signal( int signo, void (*handler)(int) )*******
-******** تم تعديل الملف *************
+رفع ملف محدث  الى القيت 
+ git add .
+ git commit -m "اكتب اي شي تريده"
+ git push -u origin main

@@ -848,9 +848,15 @@ gtk_c_refresh_mwindow(gpointer userdata)
 
    tree_model = GTK_LIST_STORE(gtk_tree_view_get_model(GTK_TREE_VIEW(protocols_tree[helper->mode])));
 if (tree_model == NULL) {
-    tree_model = gtk_list_store_new(1, G_TYPE_STRING); // عدّل حسب عدد الأعمدة
-    gtk_tree_view_set_model(GTK_TREE_VIEW(protocols_tree[helper->mode]), GTK_TREE_MODEL(tree_model));
-    write_log(1, "Initialized GtkListStore for protocols_tree\n");
+    tree_model = gtk_list_store_new(5,
+        G_TYPE_UINT,     // TTL
+        G_TYPE_STRING,   // DevID
+        G_TYPE_STRING,   // Interface
+        G_TYPE_UINT,     // Count
+        G_TYPE_STRING    // Last seen
+    );
+    gtk_tree_view_set_model(GTK_TREE_VIEW(tree), GTK_TREE_MODEL(tree_model));
+    write_log(1, "Initialized GtkListStore for tree\n");
 }
 
    valid = gtk_tree_model_get_iter_first (GTK_TREE_MODEL(tree_model), &iter);
@@ -1007,9 +1013,15 @@ void gtk_c_tree_selection_changed_cb( GtkTreeSelection *selection, gpointer user
 
     tree_model = (GtkListStore *)gtk_tree_view_get_model(GTK_TREE_VIEW(tree));
 if (tree_model == NULL) {
-    tree_model = gtk_list_store_new(1, G_TYPE_STRING); // عدّل حسب الأعمدة
-    gtk_tree_view_set_model(GTK_TREE_VIEW(tree), GTK_TREE_MODEL(tree_model));
-    write_log(1, "Initialized GtkListStore for tree\n");
+    tree_model = gtk_list_store_new(5,
+        G_TYPE_UINT,     // TTL
+        G_TYPE_STRING,   // DevID
+        G_TYPE_STRING,   // Interface
+        G_TYPE_UINT,     // Count
+        G_TYPE_STRING    // Last seen
+    );
+    gtk_tree_view_set_model(GTK_TREE_VIEW(protocols_tree[helper->mode]), GTK_TREE_MODEL(tree_model));
+    write_log(1, "Initialized GtkListStore for protocols_tree\n");
 }
 
     gtk_list_store_clear(tree_model);
